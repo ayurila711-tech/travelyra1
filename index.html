@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yras Holiday Clone</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; line-height: 1.6; background: #f9f9f9; color: #333; }
+    header { background: #b999df; color: white; padding: 1rem 2rem; position: sticky; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { font-size: 1.5rem; }
+    nav ul { list-style: none; display: flex; gap: 1rem; }
+    nav a { color: white; text-decoration: none; font-weight: bold; }
+
+    .hero { background: url('https://source.unsplash.com/1600x600/?travel,beach') center/cover no-repeat; height: 60vh; display: flex; justify-content: center; align-items: center; text-align: center; color: white; }
+    .hero h2 { font-size: 2.5rem; background: rgba(0,0,0,0.5); padding: 1rem 2rem; border-radius: 10px; }
+
+    #searchDestinasi { margin: 40px auto 20px auto; padding: 0.75rem 1rem; width: 100%; max-width: 500px; display: block; border: 1px solid #ccc; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); font-size: 16px; }
+
+    .filter-buttons { text-align: center; margin-bottom: 20px; }
+    .filter-buttons button { padding: 0.5rem 1rem; margin: 5px; border: none; border-radius: 20px; cursor: pointer; background: #005bbb; color: white; font-weight: bold; transition: 0.3s; }
+    .filter-buttons button:hover { background: #003f7d; }
+
+    section { padding: 3rem 2rem; text-align: center; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+    .card { background: white; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); padding: 1.5rem; transition: transform 0.3s; cursor: pointer; }
+    .card:hover { transform: translateY(-5px); }
+
+    footer { background: #005bbb; color: white; text-align: center; padding: 2rem 1rem; margin-top: 2rem; }
+
+    #galeri .grid img {
+      width: 100%;
+      max-width: 250px;
+      height: auto;
+      border-radius: 10px;
+      margin: 0 auto;
+      display: block;
+    }
+    body {
+      background: url("nature.jfif") no-repeat center center fixed;
+      background-size: cover;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: #fff;
+      padding: 30px;
+      width: 90%;
+      max-width: 600px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      animation: fadeIn 0.3s ease;
+      text-align: left;
+    }
+
+    .modal-content h2 { color: #005bbb; margin-bottom: 10px; }
+    .modal-content p { font-size: 1.1rem; line-height: 1.6; color: #444; }
+
+    .close { float: right; font-size: 26px; font-weight: bold; cursor: pointer; color: #999; }
+    .close:hover { color: red; }
+
+    @keyframes fadeIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌍 Yras Holiday</h1>
+    <nav>
+      <ul>
+        <li><a href="#destinasi">Destinasi</a></li>
+        <li><a href="#paket">Paket Tour</a></li>
+        <li><a href="#galeri">Galeri</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Temukan Liburan Impianmu</h2>
+  </section>
+
+  <input type="text" id="searchDestinasi" placeholder="Cari destinasi..." />
+
+  <section id="destinasi">
+    <h2>Destinasi Populer</h2>
+    <div class="filter-buttons">
+      <button data-filter="all">Semua</button>
+      <button data-filter="domestik">Domestik</button>
+      <button data-filter="asia">Asia</button>
+      <button data-filter="eropa">Eropa</button>
+      <button data-filter="umroh">Umroh</button>
+    </div>
+
+    <!-- Modal Destinasi -->
+    <div id="modalDestinasi" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2 id="modalTitle"></h2>
+        <p id="modalCategory" style="font-style: italic; color: gray;"></p>
+         <img id="modalImg" src="" alt="Gambar Destinasi" style="width:75%; max-height:300px; object-fit:cover; border-radius:10px; margin:15px 0;">
+        <p id="modalDesc"></p>
+      </div>
+    </div>
+
+    <!-- Semua destinasi dalam satu grid -->
+    <div class="grid" id="listDestinasi">
+      <div class="card" onclick="showModal(this)" data-category="domestik">Bali</div>
+      <div class="card" onclick="showModal(this)" data-category="domestik">Yogyakarta</div>
+      <div class="card" onclick="showModal(this)" data-category="domestik">Lombok</div>
+      <div class="card" onclick="showModal(this)" data-category="domestik">Raja Ampat</div>
+      <div class="card" onclick="showModal(this)" data-category="domestik">Bandung</div>
+      <div class="card" onclick="showModal(this)" data-category="domestik">Jakarta</div>
+      <div class="card" onclick="showModal(this)" data-category="asia">Singapura</div>
+      <div class="card" onclick="showModal(this)" data-category="asia">Bangkok</div>
+      <div class="card" onclick="showModal(this)" data-category="eropa">Paris</div>
+      <div class="card" onclick="showModal(this)" data-category="eropa">London</div>
+      <div class="card" onclick="showModal(this)" data-category="umroh">Mekkah</div>
+      <div class="card" onclick="showModal(this)" data-category="umroh">Madinah</div>
+    </div>
+  </section>
+
+  <section id="paket">
+    <h2>Paket Tour</h2>
+    <div class="grid">
+      <div class="card" data-category="domestik">Tour Bali Hemat</div>
+      <div class="card" data-category="umroh">Umroh Ramadhan</div>
+      <div class="card" data-category="eropa">Explore Eropa</div>
+      <div class="card" data-category="asia">Tour Singapura</div>
+    </div>
+  </section>
+
+  <section id="galeri">
+    <h2>Galeri</h2>
+    <div class="grid">
+      <img src="Bali.jfif" class="card" alt="Bali" />
+      <img src="beach.jpg.jfif" class="card" alt="Jogja" />
+      <img src="tokyo.jfif" class="card" alt="Lombok" />
+    </div>
+  </section>
+
+  <footer id="kontak">
+    <p>📍 Jl. Wisata No.123, Jakarta</p>
+    <p>📞 0812-3456-7890</p>
+    <p>✉️ info@yrasinaholiday.com</p>
+    <p>&copy; 2025 Yras Holiday. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    const input = document.getElementById("searchDestinasi");
+    const list = document.getElementById("listDestinasi");
+    const items = list.getElementsByClassName("card");
+    const buttons = document.querySelectorAll(".filter-buttons button");
+
+    // Pencarian teks
+    input.addEventListener("keyup", function() {
+      let filter = input.value.toLowerCase();
+      for (let i = 0; i < items.length; i++) {
+        let txtValue = items[i].textContent || items[i].innerText;
+        if (txtValue.toLowerCase().includes(filter)) {
+          items[i].style.display = "block";
+        } else {
+          items[i].style.display = "none";
+        }
+      }
+    });
+
+    // Filter kategori
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const category = btn.getAttribute("data-filter");
+        for (let i = 0; i < items.length; i++) {
+          if (category === "all" || items[i].getAttribute("data-category") === category) {
+            items[i].style.display = "block";
+          } else {
+            items[i].style.display = "none";
+          }
+        }
+      });
+    });
+
+    // Data deskripsi + gambar destinasi
+const destinasiInfo = {
+  "Bali": {
+    desc: "🏝 Bali adalah pulau wisata terkenal dengan pantai indah, pura megah, serta budaya unik.",
+    img: "bali2.jfif"
+  },
+  "Yogyakarta": {
+    desc: "🎭 Kota budaya dengan Candi Borobudur, Prambanan, Malioboro, dan Keraton Jogja.",
+    img: "jogja.jfif"
+  },
+  "Lombok": {
+    desc: "⛰ Surga pantai eksotis dan Gunung Rinjani.",
+    img: "lombok.jfif"
+  },
+  "Raja Ampat": {
+    desc: "🐠 Surga bawah laut Papua Barat dengan keindahan karang dan biota laut kelas dunia.",
+    img: "raja.jfif"
+  },
+  "Bandung": {
+    desc: "🌸 Kota kembang dengan wisata belanja, kuliner, dan alam Lembang.",
+    img: "bandung.jfif"
+  },
+  "Jakarta": {
+    desc: "🏙 Ibu kota Indonesia dengan destinasi modern seperti Monas, Ancol, dan Kota Tua.",
+    img: "jakarta.jfif"
+  },
+  "Singapura": {
+    desc: "🦁 Negara tetangga dengan Merlion, Marina Bay Sands, dan Orchard Road.",
+    img: "singapura.jfif"
+  },
+  "Bangkok": {
+    desc: "🛕 Kota seribu kuil dengan wisata belanja Chatuchak Market dan Grand Palace.",
+    img: "bangkok.jfif"
+  },
+  "Paris": {
+    desc: "🗼 Kota romantis dengan Menara Eiffel, Louvre, dan budaya klasik.",
+    img: "paris.jfif"
+  },
+  "London": {
+    desc: "🇬🇧 Kota modern bersejarah dengan Big Ben, Buckingham Palace, dan London Eye.",
+    img: "london.jfif"
+  },
+  "Mekkah": {
+    desc: "🕋 Kota suci umat Islam dengan Masjidil Haram dan Ka'bah.",
+    img: "mekkah1.jfif"
+  },
+  "Madinah": {
+    desc: "🌙 Kota Nabi dengan Masjid Nabawi dan jejak sejarah Islam.",
+    img: "madinah.jfif"
+  }
+};
+
+    // Tampilkan modal
+    function showModal(el) {
+      const nama = el.innerText.trim();
+      const kategori = el.getAttribute("data-category");
+
+      document.getElementById("modalTitle").innerText = nama;
+      document.getElementById("modalCategory").innerText = "Kategori: " + kategori;
+      document.getElementById("modalDesc").innerText = destinasiInfo[nama] || "Deskripsi belum tersedia.";
+      document.getElementById("modalDestinasi").style.display = "flex";
+    }
+
+    // Tutup modal
+    function closeModal() {
+      document.getElementById("modalDestinasi").style.display = "none";
+    }
+
+    // Tutup modal kalau klik di luar kotak
+    window.onclick = function(event) {
+      const modal = document.getElementById("modalDestinasi");
+      if (event.target == modal) {
+        modal.style.display = "none";
+      }
+    }
+  </script>
+  <script>
+  function showModal(el) {
+  const nama = el.innerText.trim();
+  const kategori = el.getAttribute("data-category");
+
+  document.getElementById("modalTitle").innerText = nama;
+  document.getElementById("modalCategory").innerText = "Kategori: " + kategori;
+
+  if (destinasiInfo[nama]) {
+    document.getElementById("modalDesc").innerText = destinasiInfo[nama].desc;
+    document.getElementById("modalImg").src = destinasiInfo[nama].img;
+  } else {
+    document.getElementById("modalDesc").innerText = "Deskripsi belum tersedia.";
+    document.getElementById("modalImg").src = "";
+  }
+
+  document.getElementById("modalDestinasi").style.display = "flex";
+}
+</script>
+
+</body>
+</html>
